@@ -1,0 +1,14 @@
+.toolbar { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.show-md-up { display: none; }
+.show-sm-only { display: block; }
+@media (min-width: 768px) { .show-md-up { display: block; } .show-sm-only { display: none; } }
+
+/* Small screens: make inputs full width like cards */
+@media (max-width: 640px) {
+  .toolbar { flex-direction: column; }
+  .toolbar .input { width: 100%; }
+}
+
+.tasks-page__pager .tasks-page__pager-row { display:flex; gap:8px; align-items:center; padding: 12px; justify-content:flex-end; }
+.tasks-page__pager-info { color: var(--color-muted); }
+

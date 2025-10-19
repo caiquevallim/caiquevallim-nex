@@ -1,0 +1,25 @@
+.tasks-table__wrap { width: 100%; overflow-x: auto; }
+table.table-fixed { table-layout: fixed; width: 100%; border-collapse: collapse; border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--color-border); }
+th { text-align: left; color: var(--color-muted); font-weight: 600; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tasks-table__header { padding: 12px; display:flex; justify-content: space-between; align-items:center; }
+.tasks-table__title { font-weight: 600; }
+.tasks-table__count, .tasks-table__subtitle { color: var(--color-muted); font-size: 12px; }
+.tasks-table__requester { display:flex; gap:10px; align-items:center; min-width:0; }
+.tasks-table__pager { display:flex; gap:8px; align-items:center; padding: 12px; justify-content:flex-end; }
+.tasks-table__th--priority { width:110px; }
+.tasks-table__th--title { width:38%; }
+.tasks-table__th--requester { width:32%; }
+.tasks-table__th--status { width:16%; }
+.tasks-table__th--due { width:14%; }
+.avatar { border-radius:50%; }
+
+/* Status/priority color classes */
+.pill.status--approved, .pill.priority--low { border-color:#23c19a; color:#23c19a; }
+.pill.status--in-review, .pill.priority--medium { border-color:#7a9aff; color:#7a9aff; }
+.pill.status--in-progress, .pill.priority--high { border-color:#7a9aff; color:#7a9aff; }
+.pill.status--pending { border-color:#f5a524; color:#f5a524; }
+.pill.status--rejected, .pill.priority--critical { border-color:#e5484d; color:#e5484d; }
+.pill.status--done { border-color:#23c19a; color:#23c19a; }
+

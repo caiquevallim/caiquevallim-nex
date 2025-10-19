@@ -1,0 +1,19 @@
+<div class="tasks-cards">
+  <div *ngFor="let t of tasks" class="card tasks-cards__item">
+    <div class="tasks-cards__row">
+      <span class="pill" [style.border-color]="statusColor(t.status)" [style.color]="statusColor(t.status)">{{ t.priority }}</span>
+      <span class="pill" [style.border-color]="statusColor(t.status)" [style.color]="statusColor(t.status)">{{ t.status }}</span>
+    </div>
+    <div class="tasks-cards__title">{{ t.title }}</div>
+    <div class="tasks-cards__meta">{{ t.uid }} • Due {{ t.dueDate | date:'mediumDate' }}</div>
+    <div class="tasks-cards__requester">
+      <img *ngIf="t.requester?.avatarUrl as url" [ngSrc]="url" width="28" height="28" class="avatar" />
+      <div>
+        <div>{{ t.requester?.name || '—' }}</div>
+        <div class="tasks-cards__meta">{{ t.requester?.email }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
