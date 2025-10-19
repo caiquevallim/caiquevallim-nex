@@ -1,13 +1,16 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, TrackByFunction } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { TaskItem } from '../../../../core/interfaces/task.interface';
+import { PillComponent } from '../../../../shared/components/pill/pill';
+import { StatusClassPipe } from '../../../../shared/pipes/status-class.pipe';
+import { PriorityClassPipe } from '../../../../shared/pipes/priority-class.pipe';
 
-type SortKey = 'priority' | 'title' | 'requester' | 'status' | 'dueDate';
+type SortKey = 'priority' | 'title' | 'assignee' | 'status' | 'dueDate';
 
 @Component({
   selector: 'app-tasks-table',
   standalone: true,
-  imports: [CommonModule, NgOptimizedImage],
+  imports: [CommonModule, NgOptimizedImage, PillComponent, StatusClassPipe, PriorityClassPipe],
   templateUrl: './tasks-table.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './tasks-table.scss'
@@ -18,8 +21,10 @@ export class TasksTableComponent {
   @Input() sort: { key: SortKey; dir: 'asc' | 'desc' } | null = null;
   @Input() page = 1;
   @Input() pageSize = 10;
+  @Input() loading = false;
   @Output() sortChange = new EventEmitter<{ key: SortKey; dir: 'asc' | 'desc' } | null>();
   @Output() pageChange = new EventEmitter<number>();
+  @Output() rowClick = new EventEmitter<TaskItem>();
 
   readonly trackByUid: TrackByFunction<TaskItem> = (_: number, t: TaskItem) => t.uid;
 
@@ -62,27 +67,7 @@ export class TasksTableComponent {
     }
   }
 
-  statusClass(status: string): string {
-    const map: Record<string, string> = {
-      'Approved': 'status--approved',
-      'In Review': 'status--in-review',
-      'In Progress': 'status--in-progress',
-      'Pending': 'status--pending',
-      'Rejected': 'status--rejected',
-      'Done': 'status--done'
-    };
-    return `status ${map[status] ?? ''}`.trim();
-  }
-
-  priorityClass(priority: string): string {
-    const map: Record<string, string> = {
-      'Low': 'priority--low',
-      'Medium': 'priority--medium',
-      'High': 'priority--high',
-      'Critical': 'priority--critical'
-    };
-    return `priority ${map[priority] ?? ''}`.trim();
-  }
+  // classFrom pipe replaces class computation helpers
 }
 
 

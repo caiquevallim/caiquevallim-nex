@@ -72,6 +72,7 @@ html, body { overflow-x: hidden; }
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   padding: 10px 14px;
   border-radius: var(--radius-md);
@@ -80,17 +81,39 @@ html, body { overflow-x: hidden; }
   color: white;
   cursor: pointer;
 }
+.btn:hover { background: var(--color-primary-700); }
+.btn:active { background: var(--color-primary-800); transform: translateY(1px); }
+.btn--sm { border-radius: var(--radius-sm); }
 
-.btn.secondary { background: var(--color-surface-2); border-color: var(--color-border); }
-.btn.ghost { background: transparent; border-color: var(--color-border); }
+.btn.secondary { background: var(--color-surface-2); border-color: var(--color-border); color: var(--color-text); }
+.btn.secondary:hover { background: var(--color-surface); }
+.btn.secondary:active { background: var(--color-surface-2); transform: translateY(1px); }
+.btn.ghost { background: transparent; border-color: var(--color-border); color: var(--color-text); }
+.btn.ghost:hover { background: var(--color-surface-2); }
+.btn.ghost:active { background: var(--color-surface); transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: default; }
 
-.input {
-  height: 36px;
-  padding: 0 12px;
+input.input, select.input, textarea.input {
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text);
+}
+
+input.input, select.input {
+  height: 36px;
+  padding: 0 12px;
+  line-height: 36px; /* center text vertically */
+}
+
+textarea.input {
+  height: auto;
+  min-height: 120px;
+  padding: 8px 12px;
+  line-height: 1.4;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Ensure room for native select arrow */
@@ -98,6 +121,9 @@ select.input { padding-right: 28px; }
 
 /* Global truncation helper */
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.skeleton { position: relative; overflow: hidden; background: var(--color-surface-2); color: transparent; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); animation: shimmer 1.2s infinite; }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
 
 /* Sidebar nav text should not blow out */
 .nav a, .nav button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
@@ -106,18 +132,36 @@ select.input { padding-right: 28px; }
 .layout {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   min-height: 100vh;
 }
 
-
+/* Place grid children explicitly */
+app-sidebar { grid-column: 1 / 2; grid-row: 1 / 3; }
+app-toolbar { grid-column: 2 / 3; grid-row: 1 / 2; }
 .content {
   min-width: 0;
   padding: var(--space-8);
+  padding-top: calc(var(--space-8) + 56px);
   max-width: var(--container-max);
   width: 100%;
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
 }
 
-/* toolbar now in tasks.page.scss */
+/* Modal styles */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 999; }
+.modal { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; z-index: 1000; }
+.modal__panel { width: 100%; max-width: 720px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+.modal__header { display:flex; align-items:center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--color-border); }
+.modal__title { font-weight: 700; }
+.modal__body { padding: 16px; }
+.form-row { display:grid; gap: 6px; margin-bottom: 12px; }
+.form-row--cols-3 { grid-template-columns: 1fr; gap: 12px; }
+.form-row--cols-3 .form-col { display: grid; gap: 6px; }
+.modal__footer { display:flex; justify-content: flex-end; gap: 8px; padding: 12px 0; border-top: 1px solid var(--color-border); }
+
+
 
 /* pill now in tasks.cards.scss */
 
@@ -139,7 +183,10 @@ select.input { padding-right: 28px; }
 }
 
 @media (max-width: 640px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+  app-sidebar { grid-column: 1 / 2; grid-row: 1 / 2; }
+  app-toolbar { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .content { grid-column: 1 / 2; grid-row: 3 / 4; padding-top: var(--space-8); }
   .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--color-border); }
   /* Side menu becomes a horizontal bar with 3 equal columns */
   .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
@@ -153,3 +200,5 @@ select.input { padding-right: 28px; }
   .show-md-up { display: block; }
   .show-sm-only { display: none; }
 }
+
+.w-120 { width: 120px; }

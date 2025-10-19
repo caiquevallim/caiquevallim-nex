@@ -1,0 +1,8 @@
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--color-border); background: var(--color-surface); }
+.pill.status--approved, .pill.priority--low { border-color:#23c19a; color:#23c19a; }
+.pill.status--in-review, .pill.priority--medium { border-color:#7a9aff; color:#7a9aff; }
+.pill.status--in-progress, .pill.priority--high { border-color:#7a9aff; color:#7a9aff; }
+.pill.status--pending { border-color:#f5a524; color:#f5a524; }
+.pill.status--rejected, .pill.priority--critical { border-color:#e5484d; color:#e5484d; }
+.pill.status--done { border-color:#23c19a; color:#23c19a; }
+

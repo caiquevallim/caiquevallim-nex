@@ -1,0 +1,52 @@
+<div class="modal-backdrop" (click)="close.emit()"></div>
+<div class="modal">
+  <div class="modal__panel">
+    <div class="modal__header">
+      <div class="modal__title">{{ mode === 'edit' ? 'Edit Task' : 'Create Task' }}</div>
+      <button class="btn btn--sm ghost" type="button" (click)="close.emit()">&times;</button>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="modal__body">
+      <div class="form-row form-row--title">
+        <div class="form-col">
+          <label>Title</label>
+          <input class="input" formControlName="title" required />
+        </div>
+        <div class="form-col">
+          <label>Assignee</label>
+          <app-autocomplete-dropdown
+            [options]="userOptions"
+            [selected]="task ? { value: task.assignee, label: task.assignee?.name ?? '', logoUrl: task.assignee?.avatarUrl } : null"
+            placeholder="Search user"
+            (select)="form.patchValue({ assignee: $event.value })">
+          </app-autocomplete-dropdown>
+        </div>
+      </div>
+      <div class="form-row form-row--desc">
+        <div class="form-col">
+          <label>Description</label>
+          <textarea class="input textarea--description" formControlName="description" rows="6"></textarea>
+        </div>
+        <div class="form-col form-col--sidebar">
+          <div class="form-col">
+            <label>Status</label>
+            <app-select formControlName="status" [options]="statusOptions"></app-select>
+          </div>
+          <div class="form-col">
+            <label>Priority</label>
+            <app-select formControlName="priority" [options]="priorityOptions"></app-select>
+          </div>
+          <div class="form-col">
+            <label>Due Date</label>
+            <input class="input" type="date" formControlName="dueDate" />
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--sm ghost" type="button" (click)="close.emit()">Cancel</button>
+        <button class="btn btn--sm w-120" type="submit">{{ mode === 'edit' ? 'Save' : 'Create' }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+

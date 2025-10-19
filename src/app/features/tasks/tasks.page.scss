@@ -1,4 +1,12 @@
 .toolbar { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.toolbar__right {
+    margin-left: auto;
+}
+.userbar { display:flex; align-items:center; gap: 10px; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
+.userbar__avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.userbar__meta { line-height: 1.1; }
+.userbar__name { font-weight: 600; }
+.userbar__role { font-size: 12px; color: var(--color-muted); }
 .show-md-up { display: none; }
 .show-sm-only { display: block; }
 @media (min-width: 768px) { .show-md-up { display: block; } .show-sm-only { display: none; } }

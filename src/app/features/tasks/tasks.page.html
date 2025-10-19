@@ -1,11 +1,16 @@
-<div class="toolbar">
-  <input class="input" type="text" placeholder="Search title or requester" [ngModel]="query()" (ngModelChange)="query.set($event)" />
-  <select class="input" [ngModel]="status()" (ngModelChange)="status.set($event)">
+<div class="toolbar" [formGroup]="filtersForm">
+  <input class="input" type="text" placeholder="Search title or requester" formControlName="query" />
+  <select class="input" formControlName="status">
     <option value="">All statuses</option>
     <option *ngFor="let s of statuses()" [value]="s">{{ s }}</option>
   </select>
+  <div class="toolbar__right">
+    <button class="btn btn--sm w-120" (click)="openCreate()">Create</button>
+  </div>
 </div>
-<div class="card show-md-up">
+<app-create-task-modal *ngIf="isCreateOpen()" (close)="closeCreate()" (submitTask)="onCreate($event)"></app-create-task-modal>
+<app-edit-task-modal *ngIf="isEditOpen()" [task]="selectedTask()" (close)="closeEdit()" (submitTask)="onEdit($event)"></app-edit-task-modal>
+<div class="card show-md-up" [class.skeleton]="isLoading()">
   <app-tasks-table
     [tasks]="pagedTasks()"
     [total]="filtered().length"
@@ -13,7 +18,9 @@
     (sortChange)="sort.set($event)"
     [page]="page()"
     [pageSize]="pageSize()"
+    [loading]="isLoading()"
     (pageChange)="page.set($event)"
+    (rowClick)="onRowClick($event)"
   ></app-tasks-table>
 </div>
 <div class="show-sm-only tasks-page__pager">

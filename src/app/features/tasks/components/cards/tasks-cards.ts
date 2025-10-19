@@ -1,29 +1,20 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { TaskItem } from '../../../../core/interfaces/task.interface';
+import { PillComponent } from '../../../../shared/components/pill/pill';
+import { StatusClassPipe } from '../../../../shared/pipes/status-class.pipe';
+import { PriorityClassPipe } from '../../../../shared/pipes/priority-class.pipe';
 
 @Component({
   selector: 'app-tasks-cards',
   standalone: true,
-  imports: [CommonModule, NgOptimizedImage],
+  imports: [CommonModule, NgOptimizedImage, PillComponent, StatusClassPipe, PriorityClassPipe],
   templateUrl: './tasks-cards.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './tasks-cards.scss'
 })
 export class TasksCardsComponent {
   @Input() tasks: TaskItem[] | null = [];
-
-  statusColor(status: string): string {
-    switch (status) {
-      case 'Approved': return '#23c19a';
-      case 'In Review': return '#7a9aff';
-      case 'In Progress': return '#7a9aff';
-      case 'Pending': return '#f5a524';
-      case 'Rejected': return '#e5484d';
-      case 'Done': return '#23c19a';
-      default: return 'var(--color-muted)';
-    }
-  }
 }
 
 

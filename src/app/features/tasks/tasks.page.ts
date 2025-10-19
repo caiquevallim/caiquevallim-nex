@@ -1,28 +1,42 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { TasksService } from './services/tasks.service';
 import { TasksTableComponent } from './components/table/tasks-table';
-import { TasksCardsComponent } from './components/cards/tasks.cards';
+import { TasksCardsComponent } from './components/cards/tasks-cards';
+import { CreateTaskModalComponent } from './components/create-task/create-task.modal';
+import { UsersService } from '../users/services/users.service';
+import { EditTaskModalComponent } from './components/edit-task/edit-task.modal';
 
 @Component({
   selector: 'app-tasks-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, TasksTableComponent, TasksCardsComponent],
+  imports: [CommonModule, ReactiveFormsModule, TasksTableComponent, TasksCardsComponent, CreateTaskModalComponent, EditTaskModalComponent],
   templateUrl: './tasks.page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './tasks.page.scss'
 })
 export class TasksPage {
   private readonly tasksService = inject(TasksService);
+  readonly usersService = inject(UsersService);
+  private readonly fb = inject(FormBuilder);
 
   readonly query = signal<string>('');
   readonly status = signal<string>('');
-  readonly sort = signal<{ key: 'priority' | 'title' | 'requester' | 'status' | 'dueDate'; dir: 'asc' | 'desc' } | null>(null);
+  readonly sort = signal<{ key: 'priority' | 'title' | 'assignee' | 'status' | 'dueDate'; dir: 'asc' | 'desc' } | null>(null);
   readonly page = signal<number>(1);
   readonly pageSize = signal<number>(10);
+  readonly isCreateOpen = signal<boolean>(false);
+  readonly isEditOpen = signal<boolean>(false);
+  readonly selectedTask = signal<any | null>(null);
 
   readonly statuses = this.tasksService.statuses;
+  readonly isLoading = this.tasksService.isLoading;
+
+  readonly filtersForm = this.fb.group({
+    query: this.query(),
+    status: this.status()
+  });
 
   readonly filtered = computed(() => this.tasksService.filterSort(
     this.tasksService.tasks(),
@@ -49,6 +63,28 @@ export class TasksPage {
       this.filtered();
       this.page.set(1);
     });
+
+    this.filtersForm.valueChanges.subscribe(v => {
+      this.query.set(v.query ?? '');
+      this.status.set(v.status ?? '');
+    });
+  }
+
+  openCreate() { this.isCreateOpen.set(true); }
+  closeCreate() { this.isCreateOpen.set(false); }
+  onCreate(task: any) {
+    this.tasksService.createTask(task);
+    this.closeCreate();
+  }
+
+  onRowClick(task: any) {
+    this.selectedTask.set(task);
+    this.isEditOpen.set(true);
+  }
+  closeEdit() { this.isEditOpen.set(false); this.selectedTask.set(null); }
+  onEdit(task: any) {
+    this.tasksService.updateTask(task);
+    this.closeEdit();
   }
 }
 

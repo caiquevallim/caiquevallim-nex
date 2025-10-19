@@ -1,0 +1,9 @@
+.ac { position: relative; }
+.ac__input { width: 100%; }
+.ac__menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); max-height: 240px; overflow: auto; z-index: 10; }
+.ac__option { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; }
+.ac__option:hover { background: var(--color-surface-2); }
+.ac__logo { width: 20px; height: 20px; object-fit: cover; border-radius: 4px; }
+.ac__empty { padding: 10px; color: var(--color-text-muted); }
+
+

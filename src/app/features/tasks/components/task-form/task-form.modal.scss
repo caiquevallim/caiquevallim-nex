@@ -1,0 +1,25 @@
+@media (min-width: 640px) {
+  .form-row--cols-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.form-row--title { grid-template-columns: 1fr; gap: 12px; }
+.form-row--title .form-col { display: grid; gap: 6px; }
+@media (min-width: 640px) {
+  .form-row--title { grid-template-columns: 3fr 1fr; }
+}
+
+.form-row--desc { grid-template-columns: 1fr; gap: 12px; }
+.form-row--desc .form-col { display: grid; gap: 6px; }
+.form-row--desc .form-col--sidebar { display: grid; gap: 12px; }
+.form-row--desc textarea.textarea--description { min-height: 186px; }
+@media (min-width: 640px) {
+  .form-row--desc { grid-template-columns: minmax(0, 3fr) 1fr; }
+}
+.form-row--desc .form-col--sidebar { align-self: start; }
+.form-row--desc .form-col--sidebar > .form-col { min-width: 0; }
+@media (max-width: 640px) {
+  /* On small screens: make status + priority side by side, due date full width */
+  .form-row--desc .form-col--sidebar { grid-template-columns: repeat(2, 1fr); }
+  .form-row--desc .form-col--sidebar > .form-col:nth-child(3) { grid-column: 1 / -1; }
+  .form-row--desc textarea.textarea--description { height: 100px; }
+}

@@ -1,0 +1,14 @@
+<div class="ac" [class.disabled]="disabled()">
+  <div class="ac__control" (click)="!disabled() && open.set(true)">
+    <input class="input ac__input" type="text" [placeholder]="placeholder" [value]="query()" (input)="onInput($event)" (focus)="open.set(true)" [disabled]="disabled()" />
+  </div>
+  <div class="ac__menu" *ngIf="open()">
+    <div class="ac__option" *ngFor="let opt of filtered()" (click)="onSelect(opt)">
+      <img *ngIf="opt.logoUrl" class="ac__logo" [src]="opt.logoUrl" alt="" />
+      <span class="ac__label">{{ opt.label }}</span>
+    </div>
+    <div class="ac__empty" *ngIf="filtered().length === 0">No results</div>
+  </div>
+</div>
+
+

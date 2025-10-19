@@ -1,9 +1,12 @@
 .tasks-cards { display:grid; gap: 12px; }
-.tasks-cards__item { padding: 12px; display:grid; gap:10px; }
+.tasks-cards__item { padding: 12px; display:grid; gap:10px; transition: box-shadow .15s ease, transform .05s ease; }
+.tasks-cards__item:hover { box-shadow: 0 2px 10px rgba(2,6,23,0.12); }
+.tasks-cards__item:active { transform: translateY(1px); }
 .tasks-cards__row { display:flex; justify-content: space-between; align-items:center; gap:10px; }
 .tasks-cards__title { font-weight:700; }
 .tasks-cards__meta { color: var(--color-muted); font-size: 12px; }
 .tasks-cards__requester { display:flex; gap:10px; align-items:center; }
+.tasks-cards__label { font-size: 11px; color: var(--color-muted); text-transform: uppercase; letter-spacing: .04em; }
 .avatar { border-radius:50%; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--color-border); background: var(--color-surface); }
 

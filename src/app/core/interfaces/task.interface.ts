@@ -1,5 +1,6 @@
 import { UserSummary } from '../types/user.types';
-import { TaskPriority, TaskStatus } from '../types/task.types';
+import type { TaskPriority, TaskStatus } from '../types/task.types';
+export type { TaskPriority, TaskStatus } from '../types/task.types';
 
 export interface TaskItem {
   uid: string;

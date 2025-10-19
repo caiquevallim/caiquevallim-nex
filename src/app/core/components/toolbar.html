@@ -1,0 +1,14 @@
+<div class="topbar">
+  <div class="topbar__inner">
+    <div class="topbar__spacer"></div>
+    <div class="userbar" *ngIf="usersService.currentUser() as cu">
+      <img *ngIf="cu.avatarUrl" class="userbar__avatar" [src]="cu.avatarUrl" alt="" />
+      <div class="userbar__meta">
+        <div class="userbar__name">{{ cu.name }}</div>
+        <div class="userbar__role">Requester</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

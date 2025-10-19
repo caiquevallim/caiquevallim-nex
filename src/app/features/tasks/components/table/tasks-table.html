@@ -8,15 +8,16 @@
       <tr>
         <th role="columnheader" class="tasks-table__th tasks-table__th--priority" [attr.aria-sort]="ariaSort('priority')" (click)="toggleSort('priority')">Priority {{ caret('priority') }}</th>
         <th role="columnheader" class="tasks-table__th tasks-table__th--title" [attr.aria-sort]="ariaSort('title')" (click)="toggleSort('title')">Title {{ caret('title') }}</th>
-        <th role="columnheader" class="tasks-table__th tasks-table__th--requester" [attr.aria-sort]="ariaSort('requester')" (click)="toggleSort('requester')">Requester {{ caret('requester') }}</th>
+        <th role="columnheader" class="tasks-table__th tasks-table__th--assignee" [attr.aria-sort]="ariaSort('assignee')" (click)="toggleSort('assignee')">Assignee {{ caret('assignee') }}</th>
         <th role="columnheader" class="tasks-table__th tasks-table__th--status" [attr.aria-sort]="ariaSort('status')" (click)="toggleSort('status')">Status {{ caret('status') }}</th>
         <th role="columnheader" class="tasks-table__th tasks-table__th--due" [attr.aria-sort]="ariaSort('dueDate')" (click)="toggleSort('dueDate')">Due {{ caret('dueDate') }}</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let t of tasks; trackBy: trackByUid">
+      
+      <tr *ngFor="let t of tasks; trackBy: trackByUid" (click)="rowClick.emit(t)" [class.skeleton]="loading" style="cursor:pointer">
         <td class="truncate">
-          <span class="pill" [ngClass]="priorityClass(t.priority)">{{ t.priority }}</span>
+          <app-pill [text]="t.priority" [className]="(t.priority | priorityClass)"></app-pill>
         </td>
         <td class="truncate" [title]="t.title">
           <div class="tasks-table__title-cell truncate">{{ t.title }}</div>
@@ -24,15 +25,15 @@
         </td>
         <td class="truncate">
           <div class="tasks-table__requester">
-            <img *ngIf="t.requester?.avatarUrl as url" [ngSrc]="url" width="24" height="24" class="avatar" />
+            <img *ngIf="t.assignee?.avatarUrl as url" [ngSrc]="url" width="24" height="24" class="avatar" />
             <div class="truncate">
-              <div class="truncate">{{ t.requester?.name || '—' }}</div>
-              <div class="tasks-table__subtitle truncate">{{ t.requester?.email }}</div>
+              <div class="truncate">{{ t.assignee?.name || '—' }}</div>
+              <div class="tasks-table__subtitle truncate">{{ t.assignee?.email }}</div>
             </div>
           </div>
         </td>
         <td class="truncate">
-          <span class="pill" [ngClass]="statusClass(t.status)">{{ t.status }}</span>
+          <app-pill [text]="t.status" [className]="(t.status | statusClass)"></app-pill>
         </td>
         <td class="truncate">{{ t.dueDate | date: 'mediumDate' }}</td>
       </tr>
@@ -40,9 +41,9 @@
   </table>
 </div>
 <div class="tasks-table__pager">
-  <button class="btn ghost" (click)="prev()" [disabled]="page <= 1" aria-label="Previous page">Prev</button>
+  <button class="btn btn--sm ghost" (click)="prev()" [disabled]="page <= 1" aria-label="Previous page">Prev</button>
   <span class="tasks-table__pager-info">Page {{ page }} / {{ totalPages }}</span>
-  <button class="btn ghost" (click)="next()" [disabled]="page >= totalPages" aria-label="Next page">Next</button>
+  <button class="btn btn--sm ghost" (click)="next()" [disabled]="page >= totalPages" aria-label="Next page">Next</button>
 </div>
 
 

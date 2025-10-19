@@ -10,10 +10,15 @@ th { text-align: left; color: var(--color-muted); font-weight: 600; }
 .tasks-table__pager { display:flex; gap:8px; align-items:center; padding: 12px; justify-content:flex-end; }
 .tasks-table__th--priority { width:110px; }
 .tasks-table__th--title { width:38%; }
-.tasks-table__th--requester { width:32%; }
+.tasks-table__th--assignee { width:32%; }
 .tasks-table__th--status { width:16%; }
 .tasks-table__th--due { width:14%; }
 .avatar { border-radius:50%; }
+
+/* Row effects */
+tbody tr { transition: background-color .15s ease, transform .05s ease; }
+tbody tr:hover { background: var(--color-surface-2); }
+tbody tr:active { transform: translateY(1px); }
 
 /* Status/priority color classes */
 .pill.status--approved, .pill.priority--low { border-color:#23c19a; color:#23c19a; }

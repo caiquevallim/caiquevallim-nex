@@ -1,0 +1,10 @@
+.empty { display:grid; place-items:center; padding: 48px 16px; text-align:center; gap: 16px; min-height: calc(100vh - 56px - 48px); }
+.empty__art { position: relative; width: 240px; height: 160px; margin-bottom: 8px; }
+.empty__blob { position: absolute; filter: blur(24px); opacity: 0.35; }
+.empty__blob--1 { width: 160px; height: 160px; border-radius: 50%; background: var(--color-primary-400); left: 10%; top: 10%; }
+.empty__blob--2 { width: 140px; height: 140px; border-radius: 50%; background: var(--color-accent); right: 10%; bottom: 0; }
+.empty__sparkles { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 28px; }
+.empty__title { margin: 0; font-size: 24px; font-weight: 700; }
+.empty__subtitle { margin: 0; color: var(--color-muted); }
+.empty__actions { margin-top: 8px; }
+
