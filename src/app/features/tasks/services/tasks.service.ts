@@ -1,28 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, signal } from '@angular/core';
-
-export interface UserSummary {
-  id: string;
-  name: string;
-  email: string;
-  avatarUrl?: string;
-}
-
-export type TaskStatus = 'Backlog' | 'Pending' | 'In Review' | 'Approved' | 'Rejected' | 'Done' | 'In Progress';
-export type TaskPriority = 'Low' | 'Medium' | 'High' | 'Critical';
-
-export interface TaskItem {
-  uid: string;
-  title: string;
-  description: string;
-  status: TaskStatus;
-  priority: TaskPriority;
-  dueDate: string;
-  createdAt: string;
-  updatedAt: string;
-  requester?: UserSummary;
-  assignee?: UserSummary;
-}
+import { TaskItem } from '../../../core/interfaces/task.interface';
 
 interface MockData {
   tasks: TaskItem[];

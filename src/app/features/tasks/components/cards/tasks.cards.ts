@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { TaskItem } from '../../tasks.service';
+import { TaskItem } from '../../../../core/interfaces/task.interface';
 
 @Component({
   selector: 'app-tasks-cards',

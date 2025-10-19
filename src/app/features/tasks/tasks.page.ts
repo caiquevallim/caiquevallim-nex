@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TasksService } from './tasks.service';
+import { TasksService } from './services/tasks.service';
 import { TasksTableComponent } from './components/table/tasks-table';
 import { TasksCardsComponent } from './components/cards/tasks.cards';
 

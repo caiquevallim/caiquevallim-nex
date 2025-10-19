@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, TrackByFunction } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { TaskItem } from '../../tasks.service';
+import { TaskItem } from '../../../../core/interfaces/task.interface';
 
 type SortKey = 'priority' | 'title' | 'requester' | 'status' | 'dueDate';
 
