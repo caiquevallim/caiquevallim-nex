@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { TaskItem } from '../../../../core/interfaces/task.interface';
 import { PillComponent } from '../../../../shared/components/pill/pill';
@@ -15,6 +15,7 @@ import { PriorityClassPipe } from '../../../../shared/pipes/priority-class.pipe'
 })
 export class TasksCardsComponent {
   @Input() tasks: TaskItem[] | null = [];
+  @Output() rowClick = new EventEmitter<TaskItem>();
 }
 
 

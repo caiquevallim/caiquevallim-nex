@@ -24,7 +24,7 @@
   ></app-tasks-table>
 </div>
 <div class="show-sm-only tasks-page__pager">
-  <app-tasks-cards [tasks]="pagedTasks()"></app-tasks-cards>
+  <app-tasks-cards [tasks]="pagedTasks()" (rowClick)="onRowClick($event)"></app-tasks-cards>
   <div class="tasks-page__pager-row">
     <button class="btn ghost" (click)="prev()" [disabled]="page() <= 1" aria-label="Previous page">Prev</button>
     <span class="tasks-page__pager-info">Page {{ page() }} / {{ totalPages() }}</span>

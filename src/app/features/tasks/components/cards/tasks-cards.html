@@ -1,5 +1,5 @@
 <div class="tasks-cards">
-  <div *ngFor="let t of tasks" class="card tasks-cards__item">
+  <div *ngFor="let t of tasks" class="card tasks-cards__item" (click)="rowClick.emit(t)">
     <div class="tasks-cards__row">
       <app-pill [text]="t.priority" [className]="(t.priority | priorityClass)"></app-pill>
       <app-pill [text]="t.status" [className]="(t.status | statusClass)"></app-pill>

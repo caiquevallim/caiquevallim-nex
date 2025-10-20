@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { UsersService } from '../../features/users/services/users.service';
+import { ThemeService } from '../services/theme.service';
 
 @Component({
   selector: 'app-toolbar',
@@ -12,6 +13,7 @@ import { UsersService } from '../../features/users/services/users.service';
 })
 export class ToolbarComponent {
   public readonly usersService = inject(UsersService);
+  public readonly theme = inject(ThemeService);
 }
 
 
