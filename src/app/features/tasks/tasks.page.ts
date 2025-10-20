@@ -4,9 +4,9 @@ import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { TasksService } from './services/tasks.service';
 import { TasksTableComponent } from './components/table/tasks-table';
 import { TasksCardsComponent } from './components/cards/tasks-cards';
-import { CreateTaskModalComponent } from './components/create-task/create-task.modal';
+import { CreateTaskModalComponent } from './components/create/create-task.modal';
 import { UsersService } from '../users/services/users.service';
-import { EditTaskModalComponent } from './components/edit-task/edit-task.modal';
+import { EditTaskModalComponent } from './components/edit/edit-task.modal';
 
 @Component({
   selector: 'app-tasks-page',

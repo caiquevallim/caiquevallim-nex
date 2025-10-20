@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Output, inject } from '@angular/core';
 import { TaskItem } from '../../../../core/interfaces/task.interface';
-import { TaskFormModalComponent } from '../task-form/task-form.modal';
+import { TaskFormModalComponent } from '../form/task-form.modal';
 
 @Component({
   selector: 'app-create-task-modal',
